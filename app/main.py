@@ -27,30 +27,44 @@ def home():
 
 
 @app.get("/health")
-def health():
-    return {"status": "ok", "sprint": "1.6", "target_fps": TARGET_FPS}
+async def health():
+    return {
+        "status": "ok",
+        "sprint": "1.6",
+        "target_fps": TARGET_FPS
+    }
+
 
 
 @app.post("/api/v1/upload")
-async def upload_video(file: UploadFile = File(...)):
+def upload_video(file: UploadFile = File(...)):
     suffix = Path(file.filename or "").suffix.lower()
+
     if suffix not in ALLOWED_SUFFIXES:
         raise HTTPException(400, "Unsupported video extension.")
 
     temp_path = UPLOAD_DIR / f"{uuid.uuid4()}{suffix}"
+
     try:
         with temp_path.open("wb") as dest:
             shutil.copyfileobj(file.file, dest)
+
         return process_video(temp_path, source_type="upload")
+
     except ValueError as exc:
         raise HTTPException(422, str(exc))
+
     except Exception as exc:
         raise HTTPException(
-            500, f"Video processing failed: {type(exc).__name__}: {exc}"
+            500,
+            f"Video processing failed: {type(exc).__name__}: {exc}"
         )
+
     finally:
         if temp_path.exists():
             temp_path.unlink(missing_ok=True)
+        file.file.close()
+
 
 
 @app.get("/api/v1/results/{analysis_id}/summary")
