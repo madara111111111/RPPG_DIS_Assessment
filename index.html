@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facial Health Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Facial Health Monitor</h1>
+      <p class="muted">Video ingestion, facial ROI tracking and RGB signal diagnostics.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Upload a video</h2>
+      <p class="muted">MP4, MOV, M4V, AVI or WebM. Use a well-lit, front-facing recording.</p>
+      <form id="upload-form">
+        <input id="video-file" type="file" accept="video/mp4,video/quicktime,video/webm,.avi,.m4v" required>
+        <button type="submit">Process video</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Live webcam</h2>
+      <div class="camera-grid">
+        <video id="camera" autoplay muted playsinline></video>
+        <div class="camera-actions">
+          <button id="start-camera" type="button">Start webcam</button>
+          <button id="stop-camera" type="button" class="secondary" disabled>Stop and save traces</button>
+          <p id="live-status" class="muted">Camera is stopped.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Processing output</h2>
+      <div id="status" class="status">Waiting for input.</div>
+      <pre id="output">No analysis yet.</pre>
+      <div id="downloads" class="downloads"></div>
+    </section>
+
+    <p class="disclaimer">Research prototype only. RGB traces are not heart rate, respiratory rate, blood pressure or medical measurements.</p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

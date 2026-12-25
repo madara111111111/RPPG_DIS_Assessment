@@ -1,0 +1,81 @@
+{
+  "baseline_name": "Sprint 1.5 pre-conditioning baseline",
+  "baseline_locked_at": "2026-12-25",
+  "purpose": "Preserve the exact first real webcam and upload recordings as the before-state for Sprint 1.6 comparisons.",
+  "webcam": {
+    "analysis_id": "0f169217-9aef-4b64-bc56-d2f5c8a0f6ae",
+    "frames": 2330,
+    "duration_seconds": 77.418,
+    "median_timestamp_fps": 30.303,
+    "effective_sampling_fps": 30.083,
+    "timestamp_jitter_cv": 0.084,
+    "large_gap_count": 0,
+    "face_detection_rate": 0.930043,
+    "old_pipeline": {
+      "status": "experimental_analysis_complete",
+      "candidate_count": 9,
+      "candidate_spread_bpm": 36.57,
+      "candidates_bpm": {
+        "forehead": {
+          "GREEN": 47.3,
+          "CHROM": 138.0,
+          "POS": 56.6
+        },
+        "left_cheek": {
+          "GREEN": 47.3,
+          "CHROM": 57.4,
+          "POS": 43.4
+        },
+        "right_cheek": {
+          "GREEN": 63.6,
+          "CHROM": 143.4,
+          "POS": 65.1
+        }
+      }
+    },
+    "sprint_1_6_replay": {
+      "status": "no_usable_window_consensus",
+      "window_count": 13,
+      "accepted_window_count": 0,
+      "experimental_hr_candidate_bpm": null,
+      "window_status_counts": {
+        "insufficient_roi_consensus": 13
+      }
+    }
+  },
+  "upload": {
+    "analysis_id": "ee4cfae1-2f47-4fd7-bc25-d54f2ee1a479",
+    "frames": 460,
+    "duration_seconds": 30.592,
+    "median_timestamp_fps": 15.617,
+    "effective_sampling_fps": 15.004,
+    "timestamp_jitter_cv": 0.0922,
+    "large_gap_count": 0,
+    "face_detection_rate": 0.865217,
+    "old_pipeline": {
+      "status": "no_usable_hr_candidate",
+      "candidate_count": 0,
+      "candidate_spread_bpm": null,
+      "rejected_rois": {
+        "forehead": "rejected_roi_coverage",
+        "left_cheek": "rejected_roi_coverage",
+        "right_cheek": "rejected_roi_coverage"
+      }
+    },
+    "sprint_1_6_replay": {
+      "status": "no_usable_window_consensus",
+      "window_count": 4,
+      "accepted_window_count": 0,
+      "experimental_hr_candidate_bpm": null,
+      "window_status_counts": {
+        "insufficient_roi_consensus": 4
+      }
+    }
+  },
+  "interpretation": {
+    "capture_baseline": "Webcam timestamps are stable at approximately 30 FPS with no large gaps. Upload timestamps are stable at approximately 15 FPS, but face coverage is below the current 90% engineering guardrail.",
+    "signal_baseline": "The old webcam analysis produced widely disagreeing candidates. The upload analysis rejected all ROIs due to coverage.",
+    "sprint_1_6_replay": "The new windowed pipeline produced no combined multi-ROI consensus for either real recording. It rejects long missing-data runs and method/ROI disagreement rather than forcing a number.",
+    "validation_limit": "No synchronized reference ECG/PPG is available. No real-person HR accuracy or clinical validity claim can be made."
+  }
+}

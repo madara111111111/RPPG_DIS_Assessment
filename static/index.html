@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Facial Health Monitor — Sprint 1</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">SPRINT 1.5 · CAPTURE QUALITY + RPPG FOUNDATIONS</p>
+      <h1>Facial Health Monitor</h1>
+      <p class="muted">Timestamp-aware capture, face/ROI diagnostics and experimental GREEN, CHROM and POS signal analysis.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Upload a video</h2>
+      <p class="muted">MP4, MOV, M4V, AVI or WebM. Use a well-lit, front-facing recording.</p>
+      <form id="upload-form">
+        <input id="video-file" type="file" accept="video/mp4,video/quicktime,video/webm,.avi,.m4v" required>
+        <button type="submit">Process video</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Live webcam</h2>
+      <div class="camera-grid">
+        <video id="camera" autoplay muted playsinline></video>
+        <div class="camera-actions">
+          <button id="start-camera" type="button">Start webcam</button>
+          <button id="stop-camera" type="button" class="secondary" disabled>Stop and save traces</button>
+          <p id="live-status" class="muted">Camera is stopped.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel results-panel">
+      <h2>Physiological Estimates</h2>
+      <p class="muted">Experimental estimates only. Not validated medical measurements.</p>
+      <div class="vitals-grid">
+        <article class="vital-card">
+          <span>Heart Rate</span>
+          <strong id="hr-value">--</strong>
+          <small>BPM</small>
+          <p id="hr-status">Waiting for analysis</p>
+        </article>
+        <article class="vital-card">
+          <span>Respiratory Rate</span>
+          <strong id="rr-value">--</strong>
+          <small>Breaths/min</small>
+          <p id="rr-status">Waiting for analysis</p>
+        </article>
+      </div>
+      <button id="pdf-button" type="button" class="secondary">Export report as PDF</button>
+    </section>
+
+    <section class="panel">
+      <h2>Processing output</h2>
+      <div id="status" class="status">Waiting for input.</div>
+      <pre id="output">No analysis yet.</pre>
+      <div id="downloads" class="downloads"></div>
+    </section>
+
+    <p class="disclaimer">Research prototype only. HR and RR values are experimental candidates, not validated medical measurements. Do not use for clinical decisions.</p>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
