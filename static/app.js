@@ -1,3 +1,6 @@
+﻿const API_BASE = "https://rppg-dis-assessment.onrender.com";
+const WS_BASE = API_BASE.replace(/^http/, "ws");
+
 
 const statusEl = document.getElementById("status");
 const outputEl = document.getElementById("output");
@@ -30,8 +33,7 @@ function showSignal(signal) {
 }
 
 async function loadAnalysis(analysisId) {
-  const response = await fetch(
-    `/api/v1/results/${encodeURIComponent(analysisId)}/signal_analysis.json`
+  const response = await fetch(`${API_BASE}/api/v1/results/${encodeURIComponent(analysisId)}/signal_analysis.json`
   );
   if (!response.ok) throw new Error("Could not load signal analysis.");
   const signal = await response.json();
@@ -58,7 +60,7 @@ function showSummary(summary) {
   for (const [name, label] of outputs) {
     if (!summary.outputs.includes(name) && name !== "summary.json") continue;
     const link = document.createElement("a");
-    link.href = `/api/v1/results/${encodeURIComponent(summary.analysis_id)}/${name}`;
+    link.href = `${API_BASE}/api/v1/results/${encodeURIComponent(summary.analysis_id)}/${name}`;
     link.textContent = label;
     link.download = name;
     downloadsEl.appendChild(link);
@@ -74,7 +76,7 @@ document.getElementById("upload-form").addEventListener("submit", async (event) 
   const data = new FormData();
   data.append("file", file);
   try {
-    const response = await fetch("/api/v1/upload", { method: "POST", body: data });
+    const response = await fetch(`${API_BASE}/api/v1/upload`, { method: "POST", body: data });
     const result = await response.json();
     if (!response.ok) throw new Error(result.detail || "Upload failed");
     showSummary(result);
@@ -181,8 +183,7 @@ startButton.addEventListener("click", async () => {
     sending = false;
     lastSentAt = -Infinity;
     sessionId = crypto.randomUUID();
-    const scheme = location.protocol === "https:" ? "wss" : "ws";
-    socket = new WebSocket(`${scheme}://${location.host}/api/v1/live/${sessionId}`);
+    socket = new WebSocket(`${WS_BASE}/api/v1/live/${sessionId}`);
     socket.binaryType = "arraybuffer";
 
     socket.onopen = () => {
@@ -231,8 +232,7 @@ startButton.addEventListener("click", async () => {
       (async () => {
         for (let attempt = 0; attempt < 8; attempt++) {
           try {
-            const response = await fetch(
-              `/api/v1/results/${encodeURIComponent(completedSession)}/summary`
+            const response = await fetch(`${API_BASE}/api/v1/results/${encodeURIComponent(completedSession)}/summary`
             );
             if (response.ok) {
               const summary = await response.json();
@@ -274,3 +274,4 @@ stopButton.addEventListener("click", () => {
 document.getElementById("pdf-button").addEventListener("click", () => {
   window.print();
 });
+

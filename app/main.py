@@ -1,10 +1,11 @@
-from pathlib import Path
+﻿from pathlib import Path
 import json
 import uuid
 import shutil
 
 import cv2
 import numpy as np
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import (
     FastAPI, UploadFile, File, HTTPException, WebSocket, WebSocketDisconnect
 )
@@ -16,6 +17,15 @@ from app.services.video_processor import process_video, _flatten, save_outputs
 from app.vision.roi_extractor import FaceROIExtractor
 
 app = FastAPI(title="Facial Health Monitor - Sprint 1.6", version="0.4.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[],
+    allow_origin_regex=r"https://[a-zA-Z0-9-]+\.vercel\.app",
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 ALLOWED_SUFFIXES = {".mp4", ".mov", ".m4v", ".avi", ".webm"}
@@ -180,3 +190,4 @@ async def live_stream(websocket: WebSocket, session_id: str):
                 save_outputs(rows, session_id, "webcam", None, TARGET_FPS, len(rows))
             except Exception as exc:
                 print(f"Could not save live session {session_id}: {exc}")
+
